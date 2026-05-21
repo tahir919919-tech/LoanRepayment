@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple UPI Link Generator</title>
+</head>
+<body>
+    <h2>UPI Link Generator</h2>
+    <form id="upiForm">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="amount">Amount:</label><br>
+        <input type="number" id="amount" name="amount" required><br><br>
+
+        <label for="upi">UPI ID:</label><br>
+        <input type="text" id="upi" name="upi" required><br><br>
+
+        <button type="button" onclick="generateLink()">Generate Link</button>
+    </form>
+
+    <h3>Generated Link:</h3>
+    <p id="resultLink"></p>
+
+    <script>
+        function generateLink() {
+            const name = document.getElementById('name').value;
+            const amount = document.getElementById('amount').value;
+            const upi = document.getElementById('upi').value;
+
+            const baseUrl = 'https://jesdware.github.io/payment-gateway/';
+            const fullUrl = `${baseUrl}?name=${encodeURIComponent(name)}&amount=${encodeURIComponent(amount)}&upi=${encodeURIComponent(upi)}`;
+
+            document.getElementById('resultLink').innerText = fullUrl;
+        }
+    </script>
+</body>
+</html>
